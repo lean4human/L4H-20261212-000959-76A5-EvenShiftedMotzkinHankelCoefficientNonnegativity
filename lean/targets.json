@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-000959-76A5-EvenShiftedMotzkinHankelCoefficientNonnegativity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $k$ and $n$, form the Hankel determinant\n$$\nD_{k,n}(q)=\\det\\bigl[M_{i+j+2k}(q)\\bigr]_{i,j=0}^{n-1}.\n$$\nHere $M_m(q)$ is Cigler’s Motzkin polynomial defined by the recurrence below. The conjecture asserts that $D_{k,n}(q)\\in\\mathbb Z_{\\ge 0}[q]$ for every such pair $(k,n)$. In other words, every coefficient of the determinant polynomial is nonnegative.",
+          "title": "Nonnegative coefficients of even-shifted Motzkin Hankel determinants",
+          "value": "The conjecture concerns every coefficient of Hankel determinants built from Cigler’s Motzkin polynomials, over all positive even shifts and all positive matrix sizes."
+        },
+        "zh": {
+          "statement": "对任意正整数 $k$ 和 $n$，考虑汉克尔行列式\n$$\nD_{k,n}(q)=\\det\\bigl[M_{i+j+2k}(q)\\bigr]_{i,j=0}^{n-1}.\n$$\n其中 $M_m(q)$ 是由下列递推定义的 Cigler 莫茨金多项式。猜想断言，对每一对这样的 $(k,n)$，均有 $D_{k,n}(q)\\in\\mathbb Z_{\\ge 0}[q]$，也就是该行列式多项式的每个系数都非负。",
+          "title": "Cigler 的莫茨金多项式正偶数移位汉克尔行列式的系数非负性",
+          "value": "该猜想研究 Cigler 莫茨金多项式所构成的汉克尔行列式，断言对所有正偶数移位及所有正阶数，每个系数均非负。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Se-Jin Oh",
+          "Travis Scrimshaw"
+        ],
+        "locator": "Appendix A, page sixty-two, Conjecture A dot Four and the preceding recurrence credited to Johann Cigler.",
+        "path": "README.md",
+        "prior_credit": "Se-Jin Oh and Travis Scrimshaw posed the conjecture. Their recurrence defines the Motzkin polynomials introduced by Johann Cigler, whose paper is cited in Appendix A.",
+        "revision": "49dd36cc4e39fdf2263686e79fe5ece790862431",
+        "sha256": "9203415979a86378e2be501c210e0fe2c7dfa14f51619652e2641d13f047e9d5"
+      },
+      "state": "preparing",
+      "target_digest": "1050cf161e7e5cf6f2df6c4196c453b31b3c77c1bd6cf5bcf6a9759804fc6123"
+    }
+  }
 }
