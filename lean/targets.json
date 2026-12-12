@@ -24,6 +24,30 @@
           "value": "该猜想研究 Cigler 莫茨金多项式所构成的汉克尔行列式，断言对所有正偶数移位及所有正阶数，每个系数均非负。"
         }
       },
+      "review": {
+        "boundary_cases": "The recursion takes an empty sum at predecessor index zero. Shift zero and size zero are excluded by the source. Size one and coefficient degree zero are included.",
+        "correspondence": {
+          "conclusion": "For every allowed pair, the determinant belongs to the polynomials with nonnegative integer coefficients. Lean requires a nonnegative integer coefficient at every natural degree.",
+          "correspondence": "The recurrence specializes to integer polynomials at Polynomial.X. The finite index types implement the printed summation and matrix bounds, and the determinant coefficient comparison implements the printed membership assertion.",
+          "definitions": "The preceding recurrence credited to Cigler specifies the constant base polynomial, the predecessor term and the weighted convolution. The source uses these polynomials as entries of a square Hankel matrix.",
+          "hypotheses": "The shift parameter and matrix size range independently over positive integers. The recurrence is defined at every natural index, and the variable is the polynomial indeterminate.",
+          "reviewer": "site-review-jtpd8YwhhKd2xOYn-vNaiD_GufRnbmUuInRJqAp_PEg",
+          "scope": "The target covers the complete assertion in Conjecture A.4. Conjectures A.2 and A.3 impose separate factorization conditions, and page 63 discusses a possible combinatorial proof of A.4.",
+          "source_statement": "Conjecture A.4 on page 62 of the first arXiv version of Oh and Scrimshaw’s paper asks for coefficientwise nonnegativity for every positive even shift and every positive matrix size."
+        },
+        "dependencies": "The frozen target defines the recurrence locally and uses Mathlib’s finite sums, integer polynomials, matrices and determinant. Its statement invokes no solution declaration for another conjecture.",
+        "domains": "The recursion index, shift parameter, matrix size and coefficient degree are natural numbers. Matrix entries are integer polynomials and their coefficients are integers.",
+        "evidence": {
+          "audit_sha256": "e153ebf024559c0fa1fc626c958c1bdc11a3d12a29b5e2bbacd14729e180412f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4800f521c577409c4f8efdf4eaedfbf048ce49e5fba1a42f82a7444ae4d708fc"
+        },
+        "nonvacuity": "The parameter choice with shift parameter one and size one is allowed and gives a square matrix with one entry. The assertion then asks for the coefficients of that entry.",
+        "preparer": "site-publication-49dd36cc4e39fdf2263686e79fe5ece790862431",
+        "reviewer": "site-review-jtpd8YwhhKd2xOYn-vNaiD_GufRnbmUuInRJqAp_PEg",
+        "source_sha256": "9203415979a86378e2be501c210e0fe2c7dfa14f51619652e2641d13f047e9d5",
+        "target_digest": "1050cf161e7e5cf6f2df6c4196c453b31b3c77c1bd6cf5bcf6a9759804fc6123"
+      },
       "source": {
         "authors": [
           "Se-Jin Oh",
@@ -35,7 +59,7 @@
         "revision": "49dd36cc4e39fdf2263686e79fe5ece790862431",
         "sha256": "9203415979a86378e2be501c210e0fe2c7dfa14f51619652e2641d13f047e9d5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1050cf161e7e5cf6f2df6c4196c453b31b3c77c1bd6cf5bcf6a9759804fc6123"
     }
   }
