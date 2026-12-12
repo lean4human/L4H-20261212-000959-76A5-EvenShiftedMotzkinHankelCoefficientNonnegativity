@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "In the successor case with predecessor zero, the finite index type is empty and the sum is zero. At a nonempty index, the strict bound makes the subtracted index a genuine nonnegative predecessor.",
+      "clause": "cigler-motzkin-recurrence",
+      "conclusion": "These equations determine the full input sequence of the determinant. The successor expression in Lean has the same leading term and weighted products as the printed recurrence.",
+      "definitions": "The paper’s decorated Motzkin notation and the manuscript’s shorter notation denote the same polynomial family. Lean preserves the base one, predecessor summand, exponent one above the summation index and both convolution factors.",
+      "dependencies": "Cigler’s recurrence appears immediately before the conjectures in Appendix A. Lean expresses this recurrence with finite sums and powers and uses arithmetic on the indices for decreasing recursion.",
+      "hypotheses": "The manuscript interprets the recurrence over integer polynomials in an indeterminate. Although the helper takes a commutative ring parameter, the Hankel entries instantiate it only with integer polynomials at their indeterminate.",
+      "nonvacuity": "The zeroth term is explicitly given, the next term is defined by the empty sum, and the terms needed at every matrix index are defined by the same recursion.",
+      "quantifiers": "The base case fixes the zeroth term. For every natural predecessor index, the successor case sums over each natural number strictly below that predecessor.",
+      "scope_and_credit": "Johann Cigler receives credit for the polynomial family as identified by Oh and Scrimshaw on page 62 in their citation to Cigler. The conjecture about its determinants is due to Oh and Scrimshaw.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest allowed shift is two and the smallest allowed size is one. At that size, both row and column indices are zero and the matrix contains only the Motzkin polynomial at the selected shift.",
+      "clause": "positive-even-shift-and-square-hankel-matrix",
+      "conclusion": "The matrix used in the coefficient assertion is precisely the order specified in the paper, with each entry taken at the required positive even shift.",
+      "definitions": "The target constructs a square matrix whose entry is the Motzkin polynomial indexed by the row plus the column plus twice the shift parameter. Taking its determinant gives the manuscript’s determinant.",
+      "dependencies": "The matrix entries depend on the preceding local recurrence evaluated at the formal indeterminate. Matrix.of builds the matrix directly from those entries.",
+      "hypotheses": "The inequalities on the natural shift parameter and size implement the two positive integer hypotheses on page 62. There are no additional restrictions on either parameter.",
+      "nonvacuity": "The allowed positive parameter pair of one and one exhibits a nonempty instance. Every positive even shift is represented by a positive shift parameter, independently of size.",
+      "quantifiers": "Lean quantifies over the shift parameter and the size independently. For each allowed pair, the finite row and column index types each contain the integers from zero through one below the size.",
+      "scope_and_credit": "The positive even shift and size quantifiers are the scope of Oh and Scrimshaw’s A.4. The exact shift two used in A.2 and the odd shift three used in A.3 belong to separately numbered conjectures.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree quantifier includes degree zero and degrees beyond the support, where the coefficient is zero. The comparison also permits a zero determinant.",
+      "clause": "nonnegative-determinant-coefficients",
+      "conclusion": "For an integer polynomial, membership in the polynomials with nonnegative integer coefficients is equivalent to every coefficient being at least zero. The comparison in Lean has zero on the lower side and allows equality.",
+      "definitions": "Matrix.det returns a polynomial over the integers in this target. Polynomial.coeff selects its integer coefficient at the given natural degree.",
+      "dependencies": "This conclusion uses the coefficient map and the determinant of the matrix constructed in the preceding clause. It is the positive proposition that a proof or a disproof would address.",
+      "hypotheses": "The coefficient comparison uses the same determinant constructed from the Cigler recurrence under the two positivity hypotheses on the indices.",
+      "nonvacuity": "The statement constrains every actual coefficient of each allowed determinant, including that of the size one instance. Checking values at points would impose a different condition.",
+      "quantifiers": "The universal degree quantifier occurs inside the hypotheses for arbitrary positive shift parameter and size, so it checks the coefficients separately for every permitted determinant.",
+      "scope_and_credit": "The conclusion follows the assertion as posed by Oh and Scrimshaw on page 62. Proposition A.5 on page 63 provides a path generating expression used in their discussion of a possible approach.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4800f521c577409c4f8efdf4eaedfbf048ce49e5fba1a42f82a7444ae4d708fc",
+  "repository": "lean4human/L4H-20261212-000959-76A5-EvenShiftedMotzkinHankelCoefficientNonnegativity",
+  "reviewer_operation": "site-review-jtpd8YwhhKd2xOYn-vNaiD_GufRnbmUuInRJqAp_PEg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page 62 of the first arXiv version specifies Cigler’s entire recurrence immediately before the conjectures and states A.4 separately. The three clauses account for the base and successor equations, the polynomial domain, both positivity hypotheses, the square matrix bounds and positive even shift, and the coefficientwise conclusion. Page 63 discusses a proof route and gives an auxiliary path formula. The frozen manuscript and Lean preserve the requested positive assertion in full.",
+  "source_digest": "9203415979a86378e2be501c210e0fe2c7dfa14f51619652e2641d13f047e9d5",
+  "target_id": "proposition"
+}
