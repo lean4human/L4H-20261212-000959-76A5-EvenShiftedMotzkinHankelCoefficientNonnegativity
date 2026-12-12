@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $q$ be an indeterminate. Define Cigler’s Motzkin polynomials in $\\mathbb Z[q]$ by\n$$\nM_0(q)=1,\\qquad\nM_{m+1}(q)=M_m(q)+\\sum_{r=0}^{m-1}q^{r+1}M_r(q)M_{m-r-1}(q)\n\\quad(m\\in\\mathbb Z_{\\ge 0}).\n$$\nThe sum is empty when $m=0$.",
+      "id": "cigler-motzkin-recurrence",
+      "lean_fragment": "  let rec motzkin {R : Type} [CommRing R] (q : R) (m : ℕ) : R :=\n    match m with\n    | 0 => 1\n    | r + 1 =>\n        motzkin q r +\n          ∑ a : Fin r,\n            q ^ (a.val + 1) * motzkin q a.val * motzkin q (r - a.val - 1)\n  termination_by m\n  decreasing_by all_goals omega",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For positive integers $k$ and $n$, form the Hankel determinant\n$$\nD_{k,n}(q)=\\det\\bigl[M_{i+j+2k}(q)\\bigr]_{i,j=0}^{n-1}.\n$$",
+      "id": "positive-even-shift-and-square-hankel-matrix",
+      "lean_fragment": "  ∀ k n : ℕ, 0 < k → 0 < n →\n    let hankel : Matrix (Fin n) (Fin n) (Polynomial ℤ) :=\n      Matrix.of fun i j => motzkin (Polynomial.X : Polynomial ℤ) (i.val + j.val + 2 * k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that $D_{k,n}(q)\\in\\mathbb Z_{\\ge 0}[q]$ for every such pair $(k,n)$. In other words, every coefficient of the determinant polynomial is nonnegative.",
+      "id": "nonnegative-determinant-coefficients",
+      "lean_fragment": "    ∀ d : ℕ, 0 ≤ Polynomial.coeff (Matrix.det hankel) d",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-49dd36cc4e39fdf2263686e79fe5ece790862431",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement keeps all positive even shifts and all positive matrix sizes, and expresses the conjecture by comparing the coefficient at every degree with zero.",
+      "credit": "Se-Jin Oh and Travis Scrimshaw posed the conjecture in the first arXiv version of Identities from representation theory. Johann Cigler introduced the Motzkin polynomial family used in their question.",
+      "motivation": "Oh and Scrimshaw used numerical experiments to ask whether the Hankel determinants of Cigler’s Motzkin polynomials have nonnegative coefficients at every positive even shift.",
+      "statement": "For positive integers $k$ and $n$, form the Hankel determinant\n$$\nD_{k,n}(q)=\\det\\bigl[M_{i+j+2k}(q)\\bigr]_{i,j=0}^{n-1}.\n$$\nHere $M_m(q)$ is Cigler’s Motzkin polynomial defined by the recurrence below. The conjecture asserts that $D_{k,n}(q)\\in\\mathbb Z_{\\ge 0}[q]$ for every such pair $(k,n)$. In other words, every coefficient of the determinant polynomial is nonnegative.",
+      "title": "Nonnegative coefficients of even-shifted Motzkin Hankel determinants"
+    },
+    "zh": {
+      "contribution": "形式化保留所有正偶数移位和所有正阶数，并要求行列式在每个次数上的系数都大于或等于零。",
+      "credit": "Se-Jin Oh 与 Travis Scrimshaw 在《Identities from representation theory》的 arXiv 第一版中提出此猜想。题中所用的莫茨金多项式族由 Johann Cigler 引入。",
+      "motivation": "Oh 与 Scrimshaw 根据数值计算提出一个猜想，认为对每个正偶数移位和每个正阶数，Cigler 莫茨金多项式的汉克尔行列式的系数都非负。",
+      "statement": "对任意正整数 $k$ 和 $n$，考虑汉克尔行列式\n$$\nD_{k,n}(q)=\\det\\bigl[M_{i+j+2k}(q)\\bigr]_{i,j=0}^{n-1}.\n$$\n其中 $M_m(q)$ 是由下列递推定义的 Cigler 莫茨金多项式。猜想断言，对每一对这样的 $(k,n)$，均有 $D_{k,n}(q)\\in\\mathbb Z_{\\ge 0}[q]$，也就是该行列式多项式的每个系数都非负。",
+      "title": "Cigler 的莫茨金多项式正偶数移位汉克尔行列式的系数非负性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-000959-76A5-EvenShiftedMotzkinHankelCoefficientNonnegativity",
+  "review_scope": {
+    "boundary_cases": "The recursion takes an empty sum at predecessor index zero. Shift zero and size zero are excluded by the source. Size one and coefficient degree zero are included.",
+    "correspondence": {
+      "conclusion": "For every allowed pair, the determinant belongs to the polynomials with nonnegative integer coefficients. Lean requires a nonnegative integer coefficient at every natural degree.",
+      "correspondence": "The recurrence specializes to integer polynomials at Polynomial.X. The finite index types implement the printed summation and matrix bounds, and the determinant coefficient comparison implements the printed membership assertion.",
+      "definitions": "The preceding recurrence credited to Cigler specifies the constant base polynomial, the predecessor term and the weighted convolution. The source uses these polynomials as entries of a square Hankel matrix.",
+      "hypotheses": "The shift parameter and matrix size range independently over positive integers. The recurrence is defined at every natural index, and the variable is the polynomial indeterminate.",
+      "reviewer": "site-review-jtpd8YwhhKd2xOYn-vNaiD_GufRnbmUuInRJqAp_PEg",
+      "scope": "The target covers the complete assertion in Conjecture A.4. Conjectures A.2 and A.3 impose separate factorization conditions, and page 63 discusses a possible combinatorial proof of A.4.",
+      "source_statement": "Conjecture A.4 on page 62 of the first arXiv version of Oh and Scrimshaw’s paper asks for coefficientwise nonnegativity for every positive even shift and every positive matrix size."
+    },
+    "dependencies": "The frozen target defines the recurrence locally and uses Mathlib’s finite sums, integer polynomials, matrices and determinant. Its statement invokes no solution declaration for another conjecture.",
+    "domains": "The recursion index, shift parameter, matrix size and coefficient degree are natural numbers. Matrix entries are integer polynomials and their coefficients are integers.",
+    "nonvacuity": "The parameter choice with shift parameter one and size one is allowed and gives a square matrix with one entry. The assertion then asks for the coefficients of that entry.",
+    "preparer": "site-publication-49dd36cc4e39fdf2263686e79fe5ece790862431",
+    "reviewer": "site-review-jtpd8YwhhKd2xOYn-vNaiD_GufRnbmUuInRJqAp_PEg",
+    "source_sha256": "9203415979a86378e2be501c210e0fe2c7dfa14f51619652e2641d13f047e9d5",
+    "target_digest": "1050cf161e7e5cf6f2df6c4196c453b31b3c77c1bd6cf5bcf6a9759804fc6123"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Se-Jin Oh",
+      "Travis Scrimshaw"
+    ],
+    "locator": "Appendix A, page sixty-two, Conjecture A dot Four and the preceding recurrence credited to Johann Cigler.",
+    "path": "README.md",
+    "prior_credit": "Se-Jin Oh and Travis Scrimshaw posed the conjecture. Their recurrence defines the Motzkin polynomials introduced by Johann Cigler, whose paper is cited in Appendix A.",
+    "revision": "49dd36cc4e39fdf2263686e79fe5ece790862431",
+    "sha256": "9203415979a86378e2be501c210e0fe2c7dfa14f51619652e2641d13f047e9d5"
+  },
+  "source_digest": "9203415979a86378e2be501c210e0fe2c7dfa14f51619652e2641d13f047e9d5",
+  "sources": {
+    "README.md": {
+      "sha256": "9203415979a86378e2be501c210e0fe2c7dfa14f51619652e2641d13f047e9d5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let rec motzkin {R : Type} [CommRing R] (q : R) (m : ℕ) : R :=\n    match m with\n    | 0 => 1\n    | r + 1 =>\n        motzkin q r +\n          ∑ a : Fin r,\n            q ^ (a.val + 1) * motzkin q a.val * motzkin q (r - a.val - 1)\n  termination_by m\n  decreasing_by all_goals omega\n  ∀ k n : ℕ, 0 < k → 0 < n →\n    let hankel : Matrix (Fin n) (Fin n) (Polynomial ℤ) :=\n      Matrix.of fun i j => motzkin (Polynomial.X : Polynomial ℤ) (i.val + j.val + 2 * k)\n    ∀ d : ℕ, 0 ≤ Polynomial.coeff (Matrix.det hankel) d\n",
+    "state": "preparing",
+    "target_digest": "1050cf161e7e5cf6f2df6c4196c453b31b3c77c1bd6cf5bcf6a9759804fc6123"
+  },
+  "target_id": "proposition"
+}
